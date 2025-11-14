@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj": {}
+    "C:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj": {}
   },
   "projects": {
-    "c:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj": {
+    "C:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj",
+        "projectUniqueName": "C:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj",
         "projectName": "TiendaMVC",
-        "projectPath": "c:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj",
+        "projectPath": "C:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\TiendaMVC.csproj",
         "packagesPath": "C:\\Users\\Alumno\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\obj\\",
+        "outputPath": "C:\\Users\\Alumno\\Desktop\\TP8-TallerII\\tl2-tp8-2025-AugustoSalim\\TiendaMVC\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Alumno\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -44,6 +44,12 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
