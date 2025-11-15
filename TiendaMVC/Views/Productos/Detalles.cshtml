@@ -1,0 +1,14 @@
+@model Tienda.Models.Producto
+@{
+    ViewData["Title"] = "Detalles del Producto";
+}
+
+<h1>Detalles del Producto</h1>
+
+<p><strong>ID:</strong> @Model.IdProducto</p>
+<p><strong>Descripción:</strong> @Model.Descripcion</p>
+<p><strong>Precio:</strong> @Model.Precio</p>
+
+<p>
+    <a href="/Productos/Index">Volver al listado</a>
+</p>

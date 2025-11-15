@@ -1,0 +1,40 @@
+@model List<Tienda.Models.Producto>  <!-- Decimos que la vista recibe una lista de productos -->
+
+@{
+    ViewData["Title"] = "Lista de Productos";  <!-- Título de la página -->
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<!-- Botón para crear un nuevo producto -->
+<p>
+    <a asp-action="Crear">Agregar Nuevo Producto</a>
+</p>
+
+<!-- Tabla para mostrar los productos -->
+<table border="1" cellpadding="5" cellspacing="0">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producto in Model)  <!-- Recorremos la lista de productos -->
+        {
+            <tr>
+                <td>@producto.IdProducto</td>
+                <td>@producto.Descripcion</td>
+                <td>@producto.Precio</td>
+                <td>
+                    <!-- Links a las acciones del controlador -->
+                    <a asp-action="Detalles" asp-route-id="@producto.IdProducto">Detalles</a> |
+                    <a asp-action="Editar" asp-route-id="@producto.IdProducto">Editar</a> |
+                    <a asp-action="Eliminar" asp-route-id="@producto.IdProducto">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

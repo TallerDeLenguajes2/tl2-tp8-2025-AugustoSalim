@@ -1,0 +1,21 @@
+@model Tienda.Models.Producto
+@{
+    ViewData["Title"] = "Editar Producto";
+}
+
+<h1>Editar Producto</h1>
+
+<form asp-action="Editar" method="post">
+    <input type="hidden" name="IdProducto" value="@Model.IdProducto" />
+    <label>Descripción:</label>
+    <input type="text" name="Descripcion" value="@Model.Descripcion" />
+    <br /><br />
+    <label>Precio:</label>
+    <input type="number" name="Precio" value="@Model.Precio" />
+    <br /><br />
+    <button type="submit">Guardar Cambios</button>
+</form>
+
+<p>
+    <a href="/Productos/Index">Volver al listado</a>
+</p>

@@ -1,0 +1,20 @@
+@model Tienda.Models.Producto
+@{
+    ViewData["Title"] = "Crear Producto";
+}
+
+<h1>Crear Nuevo Producto</h1>
+
+<form asp-action="Create" method="post">
+    <label>Descripción:</label>
+    <input type="text" name="Descripcion" value="@Model?.Descripcion" />
+    <br /><br />
+    <label>Precio:</label>
+    <input type="number" name="Precio" value="@Model?.Precio" />
+    <br /><br />
+    <button type="submit">Guardar</button>
+</form>
+
+<p>
+    <a href="/Productos/Index">Volver al listado</a>
+</p>
