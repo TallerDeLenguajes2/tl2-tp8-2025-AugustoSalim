@@ -1,0 +1,48 @@
+@model Tienda.Models.Presupuesto
+
+@{
+    ViewData["Title"] = "Detalle del Presupuesto";
+}
+
+<h1>Detalle del Presupuesto</h1>
+
+<p>
+    <strong>Cliente:</strong> @Model.Cliente <br />
+    <strong>Fecha:</strong> @Model.Fecha.ToShortDateString() <br />
+    <strong>Total:</strong> @Model.Total.ToString("C")
+</p>
+
+<h2>Productos del Presupuesto</h2>
+
+@if (Model.Productos != null && Model.Productos.Count > 0)
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var prod in Model.Productos)
+            {
+                <tr>
+                    <td>@prod.Nombre</td>
+                    <td>@prod.Precio.ToString("C")</td>
+                    <td>@prod.Cantidad</td>
+                    <td>@(prod.Precio * prod.Cantidad).ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No hay productos asociados a este presupuesto.</p>
+}
+
+<p>
+    <a href="/Presupuestos">Volver al listado</a>
+</p>

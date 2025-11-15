@@ -1,0 +1,39 @@
+@model List<Tienda.Models.Presupuesto>
+
+@{
+    ViewData["Title"] = "Listado de Presupuestos";
+}
+
+<h1>Presupuestos</h1>
+
+<p>
+    <a href="/Presupuestos/Crear">Crear Nuevo Presupuesto</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Cliente</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.IdPresupuesto</td>
+                <td>@p.Cliente</td>
+                <td>@p.Fecha.ToShortDateString()</td>
+                <td>@p.Total.ToString("C")</td>
+                <td>
+                    <a href="/Presupuestos/Detalles/@p.IdPresupuesto">Detalles</a> |
+                    <a href="/Presupuestos/Editar/@p.IdPresupuesto">Editar</a> |
+                    <a href="/Presupuestos/Eliminar/@p.IdPresupuesto">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

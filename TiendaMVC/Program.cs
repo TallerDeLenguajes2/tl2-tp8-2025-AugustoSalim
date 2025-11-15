@@ -1,27 +1,36 @@
-var builder = WebApplication.CreateBuilder(args);
+var builder = WebApplication.CreateBuilder(args); 
+// Crea el "builder" de la aplicación, que se usa para configurar servicios y dependencias.
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(); 
+// Agrega soporte para controladores y vistas MVC a la aplicación.
 
-var app = builder.Build();
+var app = builder.Build(); 
+// Construye la aplicación con la configuración anterior.
 
-// Configure the HTTP request pipeline.
+// Configura el pipeline HTTP
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
-    app.UseHsts();
+    app.UseExceptionHandler("/Home/Error"); 
+    // Si no estamos en desarrollo, redirige errores a una página de error.
+    app.UseHsts(); 
+    // Agrega cabeceras de seguridad HSTS (solo para HTTPS).
 }
 
-app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseHttpsRedirection(); 
+// Redirige automáticamente de HTTP a HTTPS.
+app.UseStaticFiles(); 
+// Permite servir archivos estáticos (css, js, imágenes) desde wwwroot.
 
-app.UseRouting();
+app.UseRouting(); 
+// Habilita el sistema de enrutamiento de ASP.NET Core.
 
-app.UseAuthorization();
+app.UseAuthorization(); 
+// Agrega middleware de autorización (aunque aún no estás usando roles o políticas).
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}"); 
+// Define la ruta por defecto: HomeController y su acción Index si no se especifica nada.
 
-app.Run();
+app.Run(); 
+// Ejecuta la aplicación.
